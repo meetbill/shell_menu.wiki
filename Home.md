@@ -44,7 +44,7 @@ pam_tally2 –u test
 例如，清空 work 用户的错误登陆次数，
 pam_tally2 –u work –-reset 
 ```
-设置密码复杂度
+功能：设置密码复杂度
 ```
 /etc/pam.d/common-password
 找到同时有 “password” 和 “pam_cracklib.so” 字段并且附加有 “ucredit=-1 lcredit=-2 dcredit=-1 ocredit=-1” 的那行，它表示密码必须至少包含一个大写字母（ucredit），两个小写字母（lcredit），一个数字（dcredit）和一个标点符号（ocredit）。
