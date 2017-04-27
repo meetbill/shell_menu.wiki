@@ -19,3 +19,28 @@ chmod 777 /var/log/Command_history.log
 功能：更改sshd端口
 ## create_user.sh
 功能：创建普通用户并禁止root用户登陆(username输入时为空时,只禁止root用户登陆)
+## linux_safe.sh
+功能：锁定多次登陆失败的用户
+```
+修改如下文件：
+/etc/pam.d/sshd    （远程ssh）
+/etc/pam.d/login    (终端)
+
+
+在第一行下即#%PAM-1.0的下面添加:
+auth    required    pam_tally2.so    deny=3    unlock_time=600 even_deny_root root_unlock_time=1200
+
+各参数解释:
+
+deny               设置普通用户和root用户连续错误登陆的最大次数，超过最大次数，则锁定该用户 
+unlock_time        设定普通用户锁定后，多少时间后解锁，单位是秒； 
+even_deny_root     也限制root用户； 
+root_unlock_time   设定root用户锁定后，多少时间后解锁，单位是秒； 
+
+
+手动解除锁定：
+例如，查看test用户的错误登陆次数：
+pam_tally2 –u test
+例如，清空 work 用户的错误登陆次数，
+pam_tally2 –u work –-reset 
+```
