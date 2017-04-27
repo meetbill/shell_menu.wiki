@@ -44,3 +44,7 @@ pam_tally2 –u test
 例如，清空 work 用户的错误登陆次数，
 pam_tally2 –u work –-reset 
 ```
+设置密码复杂度
+```
+/etc/pam.d/common-password
+```
