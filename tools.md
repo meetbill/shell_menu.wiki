@@ -1,5 +1,6 @@
 # tools
 * [01_DenyRootLogin.sh](#01_DenyRootLogin.sh)
+* [02_CreateUser.sh](#02_CreateUser.sh)
 
 ## 01_DenyRootLogin.sh
 功能：添加linux操作审计操作，日志记录在/var/log/Command_history.log
@@ -8,10 +9,12 @@
 chattr -a /var/log/Command_history.log
 chmod 777 /var/log/Command_history.log
 ```
+## 02_CreateUser.sh
+功能：创建普通用户，并添加sudoer权限
+
 ## change_sshd_port.sh
 功能：更改sshd端口
-## create_user.sh
-功能：创建普通用户并禁止root用户登陆(username输入时为空时,只禁止root用户登陆)
+
 ## linux_safe.sh
 功能：锁定多次登陆失败的用户
 ```
