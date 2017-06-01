@@ -4,6 +4,7 @@
 * [03_AuditAction.sh](#03_AuditAction.sh)
 * [04_Change_sshdport.sh](#04_Change_sshdport.sh)
 * [05_account_timeout.sh](#05_account_timeout.sh)
+* [06_rmtrash.sh](#06_rmtrash.sh)
 
 ## 01_DenyRootLogin.sh
 功能：添加linux操作审计操作，日志记录在/var/log/Command_history.log
@@ -56,3 +57,5 @@ pam_tally2 –u work –-reset
 
 普通用户设置密码时生效
 ```
+## 06_rmtrash.sh
+功能：替代rm命令，进行删除文件时，会移至回收站
