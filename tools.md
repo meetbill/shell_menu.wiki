@@ -1,31 +1,31 @@
 # tools
-* [01_DenyRootLogin.sh](#01_DenyRootLogin.sh)
-* [02_CreateUser.sh](#02_CreateUser.sh)
-* [03_AuditAction.sh](#03_AuditAction.sh)
-* [04_Change_sshdport.sh](#04_Change_sshdport.sh)
-* [05_account_timeout.sh](#05_account_timeout.sh)
-* [06_rmtrash.sh](#06_rmtrash.sh)
+* [01_DenyRootLogin](#01_denyrootlogin)
+* [02_CreateUser](#02_createuser)
+* [03_AuditAction](#03_auditaction)
+* [04_Change_sshdport](#04_change_sshdport)
+* [05_account_timeout](#05_account_timeout)
+* [06_rmtrash](#06_rmtrash)
 
-## 01_DenyRootLogin.sh
+## 01_DenyRootLogin
 功能：添加linux操作审计操作，日志记录在/var/log/Command_history.log
 此日志文件如果需要删除时，在执行删除操作时，会提示没有权限，这个就是chattr对文件实现的保护功能了，如果需要删除此文件，需要执行
 ```
 chattr -a /var/log/Command_history.log
 chmod 777 /var/log/Command_history.log
 ```
-## 02_CreateUser.sh
+## 02_CreateUser
 功能：创建普通用户，并添加sudoer权限
 
-## 03_AuditAction.sh 
+## 03_AuditAction
 功能：添加 linux 用户操作审计
 
-## 04_Change_sshdport.sh
+## 04_Change_sshdport
 功能：更改sshd端口
 
-## 05_account_timeout.sh
+## 05_account_timeout
 功能：添加用户超时退出功能
 
-## linux_safe.sh
+## linux_safe
 功能：锁定多次登陆失败的用户
 ```
 修改如下文件：
@@ -57,5 +57,5 @@ pam_tally2 –u work –-reset
 
 普通用户设置密码时生效
 ```
-## 06_rmtrash.sh
+## 06_rmtrash
 功能：替代rm命令，进行删除文件时，会移至回收站
