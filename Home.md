@@ -5,7 +5,8 @@ Welcome to the shell_menu wiki!
 $curl -o shell_menu.zip https://codeload.github.com/BillWang139967/shell_menu/zip/master
 $unzip shell_menu.zip
 $shell_menu-master
-$./main.sh -c
+# 进行使用
+$./main.sh
 ```
 
 # 使用
