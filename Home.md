@@ -9,8 +9,10 @@ $cd shell_menu-master
 $./main.sh
 ```
 
-# 使用
+# 功能列表
 
-> * safe_check.sh 为检测服务器安全程序
-> * [tools](https://github.com/BillWang139967/shell_menu/wiki/tools)为相对应工具，比如禁止root登陆，等等
-> * [develop](https://github.com/BillWang139967/shell_menu/wiki/develop)
+* [1_check_linux]
+  * login_ip.sh 查看近期服务器登陆情况，同时输出登陆者 IP 的地理位置
+  * safe_check.sh 为检测服务器安全程序
+* [2_tools](https://github.com/BillWang139967/shell_menu/wiki/tools)为相对应工具，比如禁止root登陆，等等
+* [3_develop](https://github.com/BillWang139967/shell_menu/wiki/develop)
