@@ -10,9 +10,6 @@ $./main.sh
 ```
 
 # 使用
-```
-./main.sh
-```
 
 > * safe_check.sh 为检测服务器安全程序
 > * [tools](https://github.com/BillWang139967/shell_menu/wiki/tools)为相对应工具，比如禁止root登陆，等等
