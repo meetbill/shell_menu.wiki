@@ -1,6 +1,18 @@
-## shell_menu
+## shell_menu 使用手册
+<!-- vim-markdown-toc GFM -->
+* [1 下载](#1-下载)
+    * [1.1 curl 下载](#11-curl-下载)
+    * [1.2 git 下载](#12-git-下载)
+* [2 使用](#2-使用)
+    * [2.1 已有功能列表](#21-已有功能列表)
+    * [2.2 增加新的功能](#22-增加新的功能)
+* [3 小提示](#3-小提示)
+* [4 相关项目](#4-相关项目)
 
-## 下载
+<!-- vim-markdown-toc -->
+
+## 1 下载
+### 1.1 curl 下载
 ```
 $curl -o shell_menu.zip https://codeload.github.com/BillWang139967/shell_menu/zip/master
 $unzip shell_menu.zip
@@ -8,11 +20,41 @@ $cd shell_menu-master
 # 进行使用
 $./main.sh
 ```
+### 1.2 git 下载
+```
+#git clone https://github.com/BillWang139967/shell_menu.git
+#cd shell_menu
+```
 
-## 功能列表
+## 2 使用
+
+### 2.1 已有功能列表
 
 > * 1_check_linux
 >   * login_ip.sh 查看近期服务器登陆情况，同时输出登陆者 IP 的地理位置
 >   * safe_check.sh 为检测服务器安全程序
 > * [2_tools](https://github.com/BillWang139967/shell_menu/wiki/tools)为相对应工具，比如禁止root登陆，等等
 > * [3_develop](https://github.com/BillWang139967/shell_menu/wiki/develop)
+
+### 2.2 增加新的功能
+
+将要新增的脚本放到sh_menu/Function/ 目录即可
+
+## 3 小提示
+
+编写系统脚本时经常会有这样一个问题，工作目录
+
+加入系统脚本需要以自己为工作目录时，可以在脚本的开头加上如下代码
+
+```
+CUR_DIR=$(cd `dirname $0`; pwd)
+cd ${CUR_DIR}
+```
+或者(下面方法支持软链接)
+```
+CUR_DIR=`S=\`readlink "$0"\`; [ -z "$S"  ] && S=$0; dirname $S`
+cd ${CUR_DIR}
+```
+## 4 相关项目
+
+> * python 终端菜单 --[py_menu](https://github.com/BillWang139967/py_menu)
