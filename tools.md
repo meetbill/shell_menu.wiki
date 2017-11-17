@@ -7,17 +7,18 @@
 * [06_rmtrash](#06_rmtrash)
 
 ## 01_DenyRootLogin
+功能：禁止 root 用户登陆
+ 
+## 02_CreateUser
+功能：创建普通用户，并添加sudoer权限
+
+## 03_AuditAction
 功能：添加linux操作审计操作，日志记录在/var/log/Command_history.log
 此日志文件如果需要删除时，在执行删除操作时，会提示没有权限，这个就是chattr对文件实现的保护功能了，如果需要删除此文件，需要执行
 ```
 chattr -a /var/log/Command_history.log
 chmod 777 /var/log/Command_history.log
 ```
-## 02_CreateUser
-功能：创建普通用户，并添加sudoer权限
-
-## 03_AuditAction
-功能：添加 linux 用户操作审计
 
 ## 04_Change_sshdport
 功能：更改sshd端口
