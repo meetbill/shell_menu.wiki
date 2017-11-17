@@ -14,12 +14,12 @@
 
 ## 03_AuditAction
 功能：添加linux操作审计操作，日志记录在/var/log/Command_history.log
-此日志文件如果需要删除时，在执行删除操作时，会提示没有权限，这个就是chattr对文件实现的保护功能了，如果需要删除此文件，需要执行
+
+此日志文件如果需要删除时，会提示没有权限，这个就是chattr对文件实现的保护功能了，需要执行
 ```
 chattr -a /var/log/Command_history.log
 chmod 777 /var/log/Command_history.log
 ```
-
 ## 04_Change_sshdport
 功能：更改sshd端口
 
