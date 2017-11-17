@@ -26,7 +26,12 @@ chmod 777 /var/log/Command_history.log
 ## 05_account_timeout
 功能：添加用户超时退出功能
 
-## linux_safe
+
+## 06_rmtrash
+功能：替代rm命令，进行删除文件时，会移至回收站
+
+## 其他
+**linux_safe**
 功能：锁定多次登陆失败的用户
 ```
 修改如下文件：
@@ -58,5 +63,3 @@ pam_tally2 –u work –-reset
 
 普通用户设置密码时生效
 ```
-## 06_rmtrash
-功能：替代rm命令，进行删除文件时，会移至回收站
