@@ -76,4 +76,19 @@ pam_tally2 –u work –-reset
 
 ## 设置只能由某台机器或 IP 进行 ssh 登陆 
 
+一个IP请求连入，linux的检查策略是先看/etc/hosts.allow中是否允许，如果允许直接放行；如果没有，则再看/etc/hosts.deny中是否禁止，如果禁止那么就禁止连入。
 
+**设置方法**
+
+编缉 /etc/hosts.allow 文件，添加
+```
+# ssh 允许 IP
+192.168.220.1
+
+# ssh 允许 IP 段
+sshd:192.168.220.*
+```
+编辑 /etc/hosts.deny 文件，添加
+```
+sshd:ALL
+```
