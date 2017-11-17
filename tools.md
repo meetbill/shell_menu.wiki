@@ -1,10 +1,21 @@
+## 目录
+
+
+<!-- vim-markdown-toc GFM -->
+* [tools](#tools)
+    * [01_DenyRootLogin](#01_denyrootlogin)
+    * [02_CreateUser](#02_createuser)
+    * [03_AuditAction](#03_auditaction)
+    * [04_Change_sshdport](#04_change_sshdport)
+    * [05_account_timeout](#05_account_timeout)
+    * [06_rmtrash](#06_rmtrash)
+* [其他](#其他)
+    * [锁定多次登陆失败的用户](#锁定多次登陆失败的用户)
+    * [设置只能由某台机器或 IP 进行 ssh 登陆](#设置只能由某台机器或-ip-进行-ssh-登陆)
+
+<!-- vim-markdown-toc -->
+
 # tools
-* [01_DenyRootLogin](#01_denyrootlogin)
-* [02_CreateUser](#02_createuser)
-* [03_AuditAction](#03_auditaction)
-* [04_Change_sshdport](#04_change_sshdport)
-* [05_account_timeout](#05_account_timeout)
-* [06_rmtrash](#06_rmtrash)
 
 ## 01_DenyRootLogin
 功能：禁止 root 用户登陆
@@ -30,9 +41,8 @@ chmod 777 /var/log/Command_history.log
 ## 06_rmtrash
 功能：替代rm命令，进行删除文件时，会移至回收站
 
-## 其他
-**linux_safe**
-功能：锁定多次登陆失败的用户
+# 其他
+## 锁定多次登陆失败的用户
 ```
 修改如下文件：
 /etc/pam.d/sshd    （远程ssh）
@@ -63,3 +73,7 @@ pam_tally2 –u work –-reset
 
 普通用户设置密码时生效
 ```
+
+## 设置只能由某台机器或 IP 进行 ssh 登陆 
+
+
