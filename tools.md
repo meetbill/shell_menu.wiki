@@ -1,29 +1,29 @@
 ## 目录
 
-
 <!-- vim-markdown-toc GFM -->
-* [tools](#tools)
-    * [01_DenyRootLogin](#01_denyrootlogin)
-    * [02_CreateUser](#02_createuser)
-    * [03_AuditAction](#03_auditaction)
-    * [04_Change_sshdport](#04_change_sshdport)
-    * [05_account_timeout](#05_account_timeout)
-    * [06_rmtrash](#06_rmtrash)
-* [其他](#其他)
-    * [锁定多次登陆失败的用户](#锁定多次登陆失败的用户)
-    * [设置只能由某台机器或 IP 进行 ssh 登陆](#设置只能由某台机器或-ip-进行-ssh-登陆)
+* [1 tools](#1-tools)
+    * [1.1 DenyRootLogin](#11-denyrootlogin)
+    * [1.2 CreateUser](#12-createuser)
+    * [1.3 AuditAction](#13-auditaction)
+    * [1.4 Change_sshdport](#14-change_sshdport)
+    * [1.5 account_timeout](#15-account_timeout)
+    * [1.6 rmtrash](#16-rmtrash)
+* [2 其他](#2-其他)
+    * [2.1 锁定多次登陆失败的用户](#21-锁定多次登陆失败的用户)
+    * [2.2 设置密码复杂度](#22-设置密码复杂度)
+    * [2.3 设置只能由某台机器或 IP 进行 ssh 登陆](#23-设置只能由某台机器或-ip-进行-ssh-登陆)
 
 <!-- vim-markdown-toc -->
 
-# tools
+# 1 tools
 
-## 01_DenyRootLogin
+## 1.1 DenyRootLogin
 功能：禁止 root 用户登陆
  
-## 02_CreateUser
+## 1.2 CreateUser
 功能：创建普通用户，并添加sudoer权限
 
-## 03_AuditAction
+## 1.3 AuditAction
 功能：添加linux操作审计操作，日志记录在/var/log/Command_history.log
 
 此日志文件如果需要删除时，会提示没有权限，这个就是chattr对文件实现的保护功能了，需要执行
@@ -31,18 +31,18 @@
 chattr -a /var/log/Command_history.log
 chmod 777 /var/log/Command_history.log
 ```
-## 04_Change_sshdport
+## 1.4 Change_sshdport
 功能：更改sshd端口
 
-## 05_account_timeout
+## 1.5 account_timeout
 功能：添加用户超时退出功能
 
 
-## 06_rmtrash
+## 1.6 rmtrash
 功能：替代rm命令，进行删除文件时，会移至回收站
 
-# 其他
-## 锁定多次登陆失败的用户
+# 2 其他
+## 2.1 锁定多次登陆失败的用户
 ```
 修改如下文件：
 /etc/pam.d/sshd    （远程ssh）
@@ -66,7 +66,7 @@ pam_tally2 –u test
 例如，清空 work 用户的错误登陆次数，
 pam_tally2 –u work –-reset 
 ```
-功能：设置密码复杂度
+## 2.2 设置密码复杂度
 ```
 /etc/pam.d/common-password
 找到同时有 “password” 和 “pam_cracklib.so” 字段并且附加有 “ucredit=-1 lcredit=-2 dcredit=-1 ocredit=-1” 的那行，它表示密码必须至少包含一个大写字母（ucredit），两个小写字母（lcredit），一个数字（dcredit）和一个标点符号（ocredit）。
@@ -74,7 +74,7 @@ pam_tally2 –u work –-reset
 普通用户设置密码时生效
 ```
 
-## 设置只能由某台机器或 IP 进行 ssh 登陆 
+## 2.3 设置只能由某台机器或 IP 进行 ssh 登陆 
 
 一个IP请求连入，linux的检查策略是先看/etc/hosts.allow中是否允许，如果允许直接放行；如果没有，则再看/etc/hosts.deny中是否禁止，如果禁止那么就禁止连入。
 
