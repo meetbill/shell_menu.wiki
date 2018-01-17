@@ -50,7 +50,7 @@ $./main.sh
 CUR_DIR=$(cd `dirname $0`; pwd)
 cd ${CUR_DIR}
 ```
-或者(下面方法支持软链接)
+或者(下面方法支持软链接，但不支持相对目录)
 ```
 CUR_DIR=`S=\`readlink "$0"\`; [ -z "$S"  ] && S=$0; dirname $S`
 cd ${CUR_DIR}
