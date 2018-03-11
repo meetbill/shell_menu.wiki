@@ -1,18 +1,20 @@
-## shell_menu 使用手册
+## Shell_menu 使用手册
 <!-- vim-markdown-toc GFM -->
 * [1 下载](#1-下载)
-    * [1.1 curl 下载](#11-curl-下载)
-    * [1.2 git 下载](#12-git-下载)
+    * [1.1 Curl 下载](#11-curl-下载)
+    * [1.2 Git 下载](#12-git-下载)
 * [2 使用](#2-使用)
     * [2.1 已有功能列表](#21-已有功能列表)
     * [2.2 增加新的功能](#22-增加新的功能)
 * [3 小提示](#3-小提示)
+    * [3.1 切换工作目录](#31-切换工作目录)
+    * [3.2 将 main.sh 创建软链接](#32-将-mainsh-创建软链接)
 * [4 相关项目](#4-相关项目)
 
 <!-- vim-markdown-toc -->
 
 ## 1 下载
-### 1.1 curl 下载
+### 1.1 Curl 下载
 ```
 $curl -o shell_menu.zip https://codeload.github.com/BillWang139967/shell_menu/zip/master
 $unzip shell_menu.zip
@@ -20,7 +22,7 @@ $cd shell_menu-master
 # 进行使用
 $./main.sh
 ```
-### 1.2 git 下载
+### 1.2 Git 下载
 ```
 #git clone https://github.com/BillWang139967/shell_menu.git
 #cd shell_menu
@@ -43,6 +45,7 @@ $./main.sh
 
 ## 3 小提示
 
+### 3.1 切换工作目录
 编写系统脚本时经常会有这样一个问题，工作目录
 
 加入系统脚本需要以自己为工作目录时，可以在脚本的开头加上如下代码
@@ -55,6 +58,10 @@ cd ${CUR_DIR}
 ```
 CUR_DIR=`S=\`readlink "$0"\`; [ -z "$S"  ] && S=$0; dirname $S`
 cd ${CUR_DIR}
+```
+### 3.2 将 main.sh 创建软链接
+```
+ln -s ${PWD}/main.sh /usr/local/bin/menu
 ```
 ## 4 相关项目
 
