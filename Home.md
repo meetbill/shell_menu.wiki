@@ -54,9 +54,9 @@ $./main.sh
 CUR_DIR=$(cd `dirname $0`; pwd)
 cd ${CUR_DIR}
 ```
-或者(下面方法支持软链接，但不支持相对目录)
+或者(下面方法支持软链接)
 ```
-CUR_DIR=`S=\`readlink "$0"\`; [ -z "$S"  ] && S=$0; dirname $S`
+CUR_DIR=`S=$(readlink "$0"); [ -z "$S"  ] && S=$0; cd $(dirname $S);pwd`
 cd ${CUR_DIR}
 ```
 ### 3.2 将 main.sh 创建软链接
