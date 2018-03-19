@@ -36,9 +36,9 @@ $./main.sh
 > * 1_check_linux
 >   * login_ip.sh 查看近期服务器登陆情况，同时输出登陆者 IP 的地理位置
 >   * safe_check.sh 为检测服务器安全程序
-> * [2_tools](https://github.com/BillWang139967/shell_menu/wiki/tools)为相对应工具，比如禁止root登陆，等等
-> * [3_develop](https://github.com/BillWang139967/shell_menu/wiki/develop)
-> * [4_redis_dev](https://github.com/BillWang139967/shell_menu/wiki/redis_dev)
+> * [2_tools](https://github.com/BillWang139967/shell_menu/wiki/tools) 为相对应工具，比如禁止 root 登陆，等等
+> * [3_develop](https://github.com/BillWang139967/shell_menu/wiki/develop) 安装 pip 工具
+> * [4_redis_dev](https://github.com/BillWang139967/shell_menu/wiki/redis_dev) 管理 Redis 工具
 
 ### 2.2 增加新的功能
 
