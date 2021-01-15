@@ -34,6 +34,12 @@
 chattr -a /var/log/Command_history.log
 chmod 777 /var/log/Command_history.log
 ```
+
+手动操作时可以通过将下面信息加到 .bashrc
+```
+export HISTORY_FILE=~/.Command_history.log
+export PROMPT_COMMAND='{ date "+%y-%m-%d %T ##### $(who am i |awk "{print \$1\" \"\$2\" \"\$5}")  #### $(history 1 | { read x cmd; echo "$cmd"; })"; } >>${HISTORY_FILE}'
+```
 ## 1.4 Change_sshdport
 功能：更改 sshd 端口
 
