@@ -71,4 +71,9 @@ Transfer 具体格式如下 ：
 ### 端口冲突
 
 intercept 默认端口为 36524 ，需要先查看下此端口是否有使用，否则会启动失败
+### 提示没有日志文件
+```
+Open log file error: No such file or directory
+```
+可以 -l logs/cept.log
 
